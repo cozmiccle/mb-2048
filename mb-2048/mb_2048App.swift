@@ -10,8 +10,9 @@ import SwiftUI
 @main
 struct mb_2048App: App {
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("2048", systemImage: "square.grid.3x3.fill") {
+            GameView()
         }
+        .menuBarExtraStyle(.window)
     }
 }
