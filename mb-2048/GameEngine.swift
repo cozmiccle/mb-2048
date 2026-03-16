@@ -34,6 +34,11 @@ final class GameEngine {
         spawnOne()
     }
 
+    func resetBestScore() {
+        bestScore = 0
+        UserDefaults.standard.set(bestScore, forKey: bestScoreKey)
+    }
+
     func move(_ direction: MoveDirection) {
         if gameOver { return }
         let previousGrid = grid
@@ -82,7 +87,7 @@ final class GameEngine {
                 UserDefaults.standard.set(bestScore, forKey: bestScoreKey)
             }
             spawnOne()
-            if !won && grid.flatMap { $0 }.contains(2048) {
+            if !won && grid.flatMap({ $0 }).contains(2048) {
                 won = true
             }
             if isGameOver() {
